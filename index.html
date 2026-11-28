@@ -124,7 +124,7 @@ textarea:focus{outline:none;border-color:var(--ink)}
 .culprit .row{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
 .culprit .nm{font-size:22px;font-weight:800}
 .culprit .conf{margin-top:12px;font-size:15px;line-height:1.75;background:var(--line2);border-radius:12px;padding:12px 14px;word-break:keep-all;text-align:left;position:relative}
-.culprit .conf::before{content:'';position:absolute;left:50%;top:-7px;margin-left:-7px;border:7px solid transparent;border-top:none;border-bottom-color:var(--line2)}
+.culprit .conf::before{content:'';position:absolute;left:50%;top:-6px;width:13px;height:13px;margin-left:-6.5px;background:var(--line2);border-radius:2px;transform:rotate(45deg)}
 .culprit.hide .nm,.culprit.hide .conf{filter:blur(7px);user-select:none}
 .culprit.hide .av{filter:blur(4px)}
 .reveal{margin-top:10px}
@@ -238,9 +238,9 @@ html.capture .resultcap .rfoot{margin:14px 26px 0}
         <details>
           <summary>OOC 전문 보기</summary>
 <pre class="ooc" id="oocText">*OOC: 이전 롤플레잉을 중단하고, 새로운 시점에서 에피소드를 시작한다. 이번 답변은 서술·대사·지문 없이 아래 양식만 출력한다. PC가 아끼던 간식이 사라졌다! 추리 게임 재료를 만든다.
-- 용의자 3명: NPC와 설정·대화에 나온 인물. 없으면 그럴듯한 주변인
+- 용의자 4명: NPC와 설정·대화에 나온 인물. 없으면 그럴듯한 주변인
 - 알리바이와 자백은 각 인물의 말투를 살린다
-- 자백: 그 인물이 범인으로 밝혀졌을 때 할 대사 (3명 모두 작성)
+- 자백: 그 인물이 범인으로 밝혀졌을 때 할 대사 (4명 모두 작성)
 - 사건번호: 아무 숫자 6자리
 - 아래 양식을 코드블록 안에 그대로 출력. 항목명 변경과 별표 금지
 - 양식 앞뒤에 다른 글을 쓰지 말 것
@@ -252,6 +252,7 @@ PC: 이름
 용의자1: 이름 | 알리바이 | 자백
 용의자2: 이름 | 알리바이 | 자백
 용의자3: 이름 | 알리바이 | 자백
+용의자4: 이름 | 알리바이 | 자백
 사건번호: 6자리 숫자
 &lt;&lt;끝&gt;&gt;*</pre>
         </details>
@@ -292,29 +293,29 @@ const THEMES = [
 
 /* 질문 7개 */
 const QUESTIONS = [
-  {t:'사라진 간식을 찾아라! 첫 번째 증거는 무엇인가?', h:'현장을 꼼꼼히 다시 보자. 누군가의 말과 사실이 다를 수도 있다.', o:['수상한 발자국','바닥에 남은 간식 부스러기','쓰레기통 속 구겨진 포장지'], note:['발자국 크기를 수첩에 그려 두었다.','부스러기를 따라가 보기로 했다.','포장지를 증거 봉투에 넣었다.']},
-  {t:'간식이 사라진 시간은 언제일까?', h:'누군가의 말보다 확인된 사실을 믿자.', o:['모두가 잠든 새벽','점심 먹고 나른한 오후','불 꺼진 한밤중'], note:['시계를 확인했다.','시간표를 맞춰 보았다.','그 시간에 깨어 있던 사람을 적었다.']},
-  {t:'현장에 남은 냄새의 정체는?', h:'현장에 감돌던 향은 무엇을 닮았을까?', o:['달콤한 향수 냄새','진한 커피 냄새','상큼한 비누 냄새'], note:['냄새를 기억해 두었다.','누가 이 냄새를 풍기는지 떠올렸다.','냄새의 주인을 짐작해 본다.']},
-  {t:'범인이 남기고 간 결정적인 흔적은?', h:'아주 작은 흔적도 놓치지 말자.', o:['머리카락 한 올','끈적한 손자국','반쯤 찢어진 메모'], note:['돋보기로 확대해 보았다.','지문 가루를 뿌려 보았다.','메모 조각을 이어 붙였다.']},
-  {t:'범행 동기는 무엇이었을까?', h:'범인의 마음을 헤아려 보자. 소문에 휘둘리지 말 것.', o:['너무 배가 고파서','장난을 치고 싶어서','몰래 다른 사람에게 주려고'], note:['범인의 마음을 헤아려 본다.','범인의 얼굴이 어렴풋이 그려진다.','이유가 조금 보이기 시작했다.']},
-  {t:'용의자들의 알리바이 중 가장 믿을 만한 것은?', h:'누군가 확인해 준 말이 있었던가?', o:null, note:['증언에 밑줄을 그었다.','증언을 다시 읽어 보았다.','증언끼리 비교해 보았다.']},
-  {t:'자, 최후의 추리! 간식을 먹은 범인은 누구인가?', h:'단서 하나만으로는 두 사람까지밖에 좁힐 수 없다.', o:null, note:['결정했다!','결정했다!','결정했다!']},
+  {t:'사라진 간식을 찾아라! 첫 번째 증거는 무엇인가?', h:'현장을 꼼꼼히 다시 보자. 누군가의 말과 사실이 다를 수도 있다.', o:['수상한 발자국','바닥에 남은 간식 부스러기','쓰레기통 속 구겨진 포장지','바닥에 떨어진 숟가락'], note:['발자국 크기를 수첩에 그려 두었다.','부스러기를 따라가 보기로 했다.','포장지를 증거 봉투에 넣었다.','숟가락을 조심스레 집어 들었다.']},
+  {t:'간식이 사라진 시간은 언제일까?', h:'누군가의 말보다 확인된 사실을 믿자.', o:['모두가 잠든 새벽','점심 먹고 나른한 오후','노을 지는 저녁','불 꺼진 한밤중'], note:['시계를 확인했다.','시간표를 맞춰 보았다.','창밖 노을을 떠올려 보았다.','그 시간에 깨어 있던 사람을 적었다.']},
+  {t:'현장에 남은 냄새의 정체는?', h:'현장에 감돌던 향은 무엇을 닮았을까?', o:['달콤한 향수 냄새','진한 커피 냄새','상큼한 비누 냄새','매콤한 떡볶이 냄새'], note:['냄새를 기억해 두었다.','누가 이 냄새를 풍기는지 떠올렸다.','냄새의 주인을 짐작해 본다.','코를 한 번 더 킁킁거렸다.']},
+  {t:'범인이 남기고 간 결정적인 흔적은?', h:'아주 작은 흔적도 놓치지 말자.', o:['머리카락 한 올','끈적한 손자국','반쯤 찢어진 메모','떨어진 셔츠 단추'], note:['돋보기로 확대해 보았다.','지문 가루를 뿌려 보았다.','메모 조각을 이어 붙였다.','단추를 증거 봉투에 넣었다.']},
+  {t:'범행 동기는 무엇이었을까?', h:'범인의 마음을 헤아려 보자. 소문에 휘둘리지 말 것.', o:['너무 배가 고파서','장난을 치고 싶어서','몰래 다른 사람에게 주려고','유통기한이 지난 줄 알고'], note:['범인의 마음을 헤아려 본다.','범인의 얼굴이 어렴풋이 그려진다.','이유가 조금 보이기 시작했다.','범인의 사정을 짐작해 본다.']},
+  {t:'용의자들의 알리바이 중 가장 믿을 만한 것은?', h:'누군가 확인해 준 말이 있었던가?', o:null, note:['증언에 밑줄을 그었다.','증언을 다시 읽어 보았다.','증언끼리 비교해 보았다.','증언을 하나하나 짚어 보았다.']},
+  {t:'자, 최후의 추리! 간식을 먹은 범인은 누구인가?', h:'단서 하나만으로는 두 사람까지밖에 좁힐 수 없다.', o:null, note:['결정했다!','결정했다!','결정했다!','결정했다!']},
 ];
 /* 단서 문장: pos는 정답을, neg는 오답을 지워 줘요 */
 const CL = {
-  ev:{ pos:['현장에서 현관 쪽으로 희미한 자국이 줄지어 이어져 있다.','현장 바닥에 반짝이는 작은 가루가 점점이 떨어져 있다.','쓰레기통 뚜껑이 살짝 들려 있고, 안에서 바스락 소리가 난다.'],
-       neg:['확인 결과, 바닥은 아침에 막 닦아 둬서 얼룩 하나 남아 있지 않다.','확인 결과, 현장 바닥엔 가루 한 톨 떨어져 있지 않았다.','확인 결과, 쓰레기통은 아침에 비운 뒤로 아무도 열지 않았다.'],
-       lie:['바닥에 발자국 같은 게 있던데?','바닥에 과자 가루 같은 게 떨어져 있었어.','쓰레기통에 포장지 같은 게 버려져 있던데?'] },
-  time:{ pos:['창밖이 희뿌옇게 밝아 올 무렵, 부스럭거리는 소리를 들었다는 사람이 있다.','점심을 먹고 다들 꾸벅꾸벅 졸 때, 현장 쪽에서 문 여닫는 소리가 났다.','모두 잠든 깜깜한 밤, 현장 쪽에서 작은 불빛이 새어 나왔다.'],
-         neg:['확인 결과, 새벽 내내 거실 불이 켜져 있어서 누가 지나갔다면 다 보였을 것이다.','확인 결과, 점심 직후엔 모두 한자리에 모여 수다를 떨고 있었다.','확인 결과, 한밤중엔 현장으로 가는 문이 잠겨 있었다.'],
-         lie:['새벽에 부스럭거리는 소리를 들은 것 같은데?','점심 먹고 나서 누가 그쪽으로 가는 걸 본 것 같아.','한밤중에 그쪽에서 불빛이 보였던 것 같은데?'] },
-  motive:{ pos:['사건 직전, 누군가의 배에서 커다란 꼬르륵 소리가 났다는 증언이 있다.','간식이 있던 자리에 웃는 얼굴 스티커가 붙어 있었다.','누군가 작은 리본 포장지를 몰래 사 가는 걸 봤다는 이야기가 있다.'],
-           neg:['확인 결과, 범인은 사건 직전에 배불리 밥을 먹은 상태였다.','확인 결과, 장난이라고 볼 만한 흔적은 하나도 없었다.','확인 결과, 간식은 그 자리에서 먹어 치운 흔적이 있다.'],
-           lie:['범인은 엄청 배고팠을 거야, 분명해.','이건 누가 봐도 장난이야.','누구 주려고 가져간 거 아냐?'] },
-  smellScene:['현장에 꽃처럼 달큰한 향이 남아 있었다.','현장에 쌉싸름하고 고소한 향이 맴돌았다.','현장에 갓 씻은 듯한 산뜻한 향이 감돌았다.'],
-  smellLook:['향수 냄새가 달콤하게 풍겼다','진한 커피 냄새가 났다','상큼한 비누 냄새가 났다'],
-  traceScene:['간식이 있던 자리에서 가늘고 기다란 실 같은 것이 발견됐다.','선반 손잡이를 잡았더니 손바닥이 쩍 달라붙었다.','현장 구석에서 줄이 그어진 작은 종이 조각이 나왔다.'],
-  traceLook:['옷에 머리카락이 잔뜩 붙어 있었다','손가락 끝이 끈적끈적했다','귀퉁이가 찢어진 수첩을 들고 있었다'],
+  ev:{ pos:['현장에서 현관 쪽으로 희미한 자국이 줄지어 이어져 있다.','현장 바닥에 작은 가루가 점점이 떨어져 있다.','쓰레기통 뚜껑이 살짝 들려 있고, 안에서 바스락 소리가 난다.','현장 근처 바닥에서 무언가 반짝, 하고 빛났다.'],
+       neg:['확인 결과, 바닥은 아침에 막 닦아 둬서 얼룩 하나 남아 있지 않다.','확인 결과, 현장 바닥엔 가루 한 톨 떨어져 있지 않았다.','확인 결과, 쓰레기통은 아침에 비운 뒤로 아무도 열지 않았다.','확인 결과, 숟가락과 포크는 전부 서랍 제자리에 그대로 있었다.'],
+       lie:['바닥에 발자국 같은 게 있던데?','바닥에 과자 가루 같은 게 떨어져 있었어.','쓰레기통에 포장지 같은 게 버려져 있던데?','바닥에 숟가락 같은 게 떨어져 있던데?'] },
+  time:{ pos:['창밖이 희뿌옇게 밝아 올 무렵, 부스럭거리는 소리를 들었다는 사람이 있다.','점심을 먹고 다들 꾸벅꾸벅 졸 때, 현장 쪽에서 문 여닫는 소리가 났다.','노을이 질 무렵, 현장 쪽으로 그림자 하나가 스쳐 지나갔다.','모두 잠든 깜깜한 밤, 현장 쪽에서 작은 불빛이 새어 나왔다.'],
+         neg:['확인 결과, 새벽 내내 거실 불이 켜져 있어서 누가 지나갔다면 다 보였을 것이다.','확인 결과, 점심 직후엔 모두 한자리에 모여 수다를 떨고 있었다.','확인 결과, 해 질 녘엔 모두 함께 장을 보러 나가 있었다.','확인 결과, 한밤중엔 현장으로 가는 문이 잠겨 있었다.'],
+         lie:['새벽에 부스럭거리는 소리를 들은 것 같은데?','점심 먹고 나서 누가 그쪽으로 가는 걸 본 것 같아.','해 질 녘에 그쪽에서 누가 어슬렁거리던데?','한밤중에 그쪽에서 불빛이 보였던 것 같은데?'] },
+  motive:{ pos:['사건 직전, 누군가의 배에서 커다란 꼬르륵 소리가 났다는 증언이 있다.','간식이 있던 자리에 웃는 얼굴 스티커가 붙어 있었다.','누군가 작은 리본 포장지를 몰래 사 가는 걸 봤다는 이야기가 있다.','누군가 간식 포장의 날짜를 한참 들여다보는 걸 봤다는 증언이 있다.'],
+           neg:['확인 결과, 범인은 사건 직전에 배불리 밥을 먹은 상태였다.','확인 결과, 장난이라고 볼 만한 흔적은 하나도 없었다.','확인 결과, 간식은 그 자리에서 먹어 치운 흔적이 있다.','확인 결과, 간식의 유통기한은 아직 한참 남아 있었다.'],
+           lie:['범인은 엄청 배고팠을 거야, 분명해.','이건 누가 봐도 장난이야.','누구 주려고 가져간 거 아냐?','날짜 지난 줄 알고 치운 거 아냐?'] },
+  smellScene:['현장에 꽃처럼 달큰한 향이 남아 있었다.','현장에 쌉싸름하고 진한 향이 맴돌았다.','현장에 갓 씻은 듯한 산뜻한 향이 감돌았다.','현장에 코끝이 찡할 만큼 매콤한 향이 남아 있었다.'],
+  smellLook:['향수 냄새가 달콤하게 풍겼다','진한 커피 냄새가 났다','상큼한 비누 냄새가 났다','매콤한 떡볶이 냄새가 났다'],
+  traceScene:['간식이 있던 자리에서 가늘고 기다란 실 같은 것이 발견됐다.','선반 손잡이를 잡았더니 손바닥이 쩍 달라붙었다.','현장 구석에서 줄이 그어진 작은 종이 조각이 나왔다.','현장 바닥에서 동그랗고 납작한 무언가가 데구루루 굴러 나왔다.'],
+  traceLook:['옷에 머리카락이 잔뜩 붙어 있었다','손가락 끝이 끈적끈적했다','귀퉁이가 찢어진 수첩을 들고 있었다','셔츠 단추 하나가 떨어져 있었다'],
 };
 
 /* ───────── 유틸 ───────── */
@@ -371,38 +372,40 @@ function parse(text){
     if(m && /^(PC|간식|장소|용의자\d|사건번호)$/.test(key)){ last = key; out[key] = m[2].trim(); }
     else if(last && /^용의자/.test(last)){ out[last] += ' ' + line; }
   });
-  const sus = [1,2,3].map(i=>{ const p = String(out['용의자'+i]||'').split('|').map(x=>unq(x)); return {name:p[0]||('용의자 '+i), alibi:p[1]||'아무 말도 하지 않았다.', confess:p.slice(2).join(' | ')||'……들켰네.'}; });
-  return {pc: unq(out['PC'])||'나', snack: unq(out['간식'])||'간식', place: unq(out['장소'])||'책상 위', sus, code: String(out['사건번호']||'').replace(/\D/g,'') , ok: !!(out['용의자1'] && out['용의자2'])};
+  const sus = [1,2,3,4].filter(i=>i<4 || out['용의자4']).map(i=>{ const p = String(out['용의자'+i]||'').split('|').map(x=>unq(x)); return {name:p[0]||('용의자 '+i), alibi:p[1]||'아무 말도 하지 않았다.', confess:p.slice(2).join(' | ')||'……들켰네.'}; });
+  return {pc: unq(out['PC'])||'나', snack: unq(out['간식'])||'간식', place: unq(out['장소'])||'책상 위', sus, code: String(out['사건번호']||'').replace(/\D/g,'') , ok: !!(out['용의자1'] && out['용의자2'] && out['용의자3'])};
 }
 
 /* ───────── 정답과 단서 만들기: 사건번호와 용의자 이름으로만 정해져요 ───────── */
 function solve(c){
   const r = rng(hashNum('snack#' + c.code + '|' + c.sus.map(s=>s.name).join('|') + '|' + c.snack));
   for(let i=0;i<7;i++) r();
-  const pick3 = () => Math.floor(r()*3);
-  const ev = pick3(), time = pick3(), motive = pick3();
-  const culprit = pick3();
-  const others = [0,1,2].filter(i=>i!==culprit);
-  const partner = others[Math.floor(r()*2)], third = others.find(i=>i!==partner);   // 냄새가 같은 사람, 흔적이 같은 사람
-  const cs = pick3(), ct = pick3();
+  const K = 4, n = c.sus.length;
+  const pickK = () => Math.floor(r()*K), pickOf = arr => arr[Math.floor(r()*arr.length)];
+  const not = v => [0,1,2,3].filter(i=>i!==v);
+  const ev = pickK(), time = pickK(), motive = pickK();
+  const culprit = Math.floor(r()*n);
+  const others = shuffle([...Array(n).keys()].filter(i=>i!==culprit), r);
+  const partner = others[0], third = others[1], fourth = others[2];   // 냄새가 같은 사람, 흔적이 같은 사람, 둘 다 다른 사람
+  const cs = pickK(), ct = pickK();
   const smell = [], trace = [];
-  smell[culprit] = cs; smell[partner] = cs; smell[third] = [0,1,2].filter(i=>i!==cs)[Math.floor(r()*2)];
-  trace[culprit] = ct; trace[third] = ct;  trace[partner] = [0,1,2].filter(i=>i!==ct)[Math.floor(r()*2)];
-  const witness = others[Math.floor(r()*2)], other = others.find(i=>i!==witness);
+  smell[culprit] = cs; smell[partner] = cs; smell[third] = pickOf(not(cs));
+  trace[culprit] = ct; trace[third] = ct;  trace[partner] = pickOf(not(ct));
+  if(fourth !== undefined){ smell[fourth] = pickOf(not(cs)); trace[fourth] = pickOf(not(ct)); }
+  const witness = pickOf(others), unconf = others.filter(i=>i!==witness);
   const ans = [ev, time, cs, ct, motive, witness, culprit];
-  const wrongOf = a => { const w=[0,1,2].filter(i=>i!==a); return w[Math.floor(r()*2)]; };
   const N = i => c.sus[i].name;
-  const lie = (set, a) => { const x = wrongOf(a); return {x, t:`${N(pick3())}의 말: “${set.lie[x]}”`}; };
+  const lie = (set, a) => { const x = pickOf(not(a)); return {x, t:`${N(Math.floor(r()*n))}의 말: “${set.lie[x]}”`}; };
   const L1 = lie(CL.ev, ev), L2 = lie(CL.time, time), L5 = lie(CL.motive, motive);
   const W = {
     w: `${N(witness)}의 말은 이웃 주민이 직접 봤다며 확인해 주었다.`,
-    o: `${N(other)}${josa(N(other),'은','는')} 증인이 있다고 큰소리쳤지만, 그 증인과는 연락이 닿지 않는다.`,
+    o: unconf.map((u,k)=> k===0 ? `${N(u)}${josa(N(u),'은','는')} 증인이 있다고 큰소리쳤지만, 그 증인과는 연락이 닿지 않는다.` : `${N(u)}의 말을 확인해 줄 사람은 아무도 없었다.`),
     c: `${N(culprit)}의 진술에는 설명되지 않는 빈 시간이 조금 있다.`,
   };
   const sec = {
     scene: shuffle([CL.ev.pos[ev], L1.t, CL.smellScene[cs], CL.traceScene[ct], CL.time.neg[L2.x]], r),
     witness: shuffle([CL.time.pos[time], L2.t, CL.motive.pos[motive], L5.t], r),
-    memo: shuffle([CL.ev.neg[L1.x], CL.motive.neg[L5.x], W.w, W.o, W.c], r),
+    memo: shuffle([CL.ev.neg[L1.x], CL.motive.neg[L5.x], W.w, ...W.o, W.c], r),
   };
   const key = [CL.ev.pos[ev] + ' (헛소문은 확인된 사실로 걸러 낼 수 있었다)', CL.time.pos[time], CL.smellScene[cs] + ` (${N(culprit)}, ${N(partner)}: ${CL.smellLook[cs]})`,
     CL.traceScene[ct] + ` (${N(culprit)}, ${N(third)}: ${CL.traceLook[ct]})`, CL.motive.pos[motive], W.w,
@@ -434,7 +437,7 @@ function intro(){
   <div class="intro"><div class="file slide-in">
     ${caseHead()}
     <div class="title">${esc(C.pc)}의 <em>${esc(C.snack)}</em> 실종 사건</div>
-    <p class="lead">${esc(C.place)}에 두었던 ${esc(C.pc)}의 ${esc(C.snack)}${josa(C.snack,'이','가')} 감쪽같이 사라졌다! 용의자는 단 세 명. 사건 파일 속 단서를 읽고, 질문 7개에 답해 범인을 찾아내자.</p>
+    <p class="lead">${esc(C.place)}에 두었던 ${esc(C.pc)}의 ${esc(C.snack)}${josa(C.snack,'이','가')} 감쪽같이 사라졌다! 용의자는 단 ${C.sus.length===4?'네':'세'} 명. 사건 파일 속 단서를 읽고, 질문 7개에 답해 범인을 찾아내자.</p>
     ${caseBody()}
     <div class="start"><button class="btn primary big" id="startBtn">🔍 수사 시작</button></div>
     <p class="tip">사건 파일은 수사하는 동안에도 계속 펼쳐 볼 수 있어요.</p>
@@ -565,7 +568,7 @@ const OOC_BASE = $('#oocText').textContent;
 function buildOOC(){
   const n = $('#npcName').value.trim().replace(/[\r\n*]/g,'');
   if(!n) return OOC_BASE;
-  return OOC_BASE.replace('- 용의자 3명: NPC와', `- 용의자 3명: ${n}${josa(n,'과','와')}`);
+  return OOC_BASE.replace('- 용의자 4명: NPC와', `- 용의자 4명: ${n}${josa(n,'과','와')}`);
 }
 
 /* ───────── 이벤트 ───────── */
@@ -581,7 +584,7 @@ $('#clearIn').onclick = ()=>{
 };
 $('#back').onclick = ()=>{ $('#gameWrap').hidden = true; $('#intake').hidden = false; document.body.classList.remove('wide'); window.scrollTo(0,0); };
 $('#sound').onclick = ()=>{ soundOn = !soundOn; try{ localStorage.setItem('mq-sound', soundOn?'on':'off'); }catch{} syncSound(); if(soundOn){ audio(); sClick(); } };
-document.addEventListener('keydown', e=>{ if($('#gameWrap').hidden) return; const n = parseInt(e.key,10); if(n>=1 && n<=3){ const b = document.querySelector(`.opt[data-i="${n-1}"]`); if(b) b.click(); } });
+document.addEventListener('keydown', e=>{ if($('#gameWrap').hidden) return; const n = parseInt(e.key,10); if(n>=1 && n<=4){ const b = document.querySelector(`.opt[data-i="${n-1}"]`); if(b) b.click(); } });
 (function init(){
   syncSound(); applyTheme(theme);
   try{ const v=localStorage.getItem('mq-npc'); if(v){ $('#npcName').value=v; $('#oocText').textContent=buildOOC(); } }catch{}
