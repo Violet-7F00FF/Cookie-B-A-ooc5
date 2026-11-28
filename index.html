@@ -71,7 +71,7 @@ textarea:focus{outline:none;border-color:var(--ink)}
 #gameWrap[data-view=result] .gbar{max-width:680px}
 .gbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:0;flex-wrap:wrap}
 .file{position:relative;background:var(--paper);border-radius:6px 16px 16px 16px;border:1px solid var(--line);box-shadow:0 20px 40px -24px rgba(80,50,20,.45);padding:30px 30px 28px;margin-top:46px}
-.file::before{content:'CASE FILE';position:absolute;left:-1px;top:-26px;height:26px;padding:0 16px;display:flex;align-items:center;background:var(--kraft2);border:1px solid var(--line);border-bottom:none;border-radius:10px 10px 0 0;font-family:var(--px);font-size:11px;font-weight:700;color:var(--tabink);letter-spacing:.08em}
+.file::before{content:'CASE FILE';position:absolute;left:-1px;top:-26px;height:26px;padding:0 16px;display:flex;align-items:center;background:var(--kraft2);border:1px solid var(--line);border-bottom:none;border-radius:10px 10px 0 0;font-family:var(--px);font-size:11px;font-weight:700;color:var(--tabink);letter-spacing:.08em;white-space:nowrap}
 .case-no{font-family:var(--px);font-size:11px;color:var(--sub);letter-spacing:.06em}
 .title{font-family:var(--px);font-weight:700;font-size:24px;line-height:1.35;margin-top:6px;word-break:keep-all}
 .title em{font-style:normal;color:var(--accent)}
@@ -207,8 +207,13 @@ body.wide main,body.wide .top{max-width:1180px}
 }
 html.final *,html.final *::before,html.final *::after{transition:none!important;animation:none!important}
 html.final .stamp{opacity:.88}
-html.capture .resultcap{width:640px;padding:28px 0 4px;background:var(--bg)}
+html.capture .resultcap{width:640px;max-width:none;margin:0;padding:28px 0 4px;background:var(--bg)}
 html.capture .resultcap .after{display:none}
+html.capture .resultcap .file{padding:30px 30px 28px}
+html.capture .resultcap .title{font-size:18px}
+html.capture .resultcap .verdict{font-size:44px}
+html.capture .resultcap .stamp{width:88px;height:88px;right:-10px;top:-18px}
+html.capture .resultcap .stamp b{font-size:18px}
 html.capture .resultcap .file{margin:22px 24px 0}
 html.capture .resultcap .rfoot{margin:14px 26px 0}
 </style>
@@ -542,7 +547,7 @@ async function savePNG(){
     if(document.fonts && document.fonts.ready) await document.fonts.ready;
     await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
     const node = $('#cap');
-    const opt = {pixelRatio:2, backgroundColor:(THEMES.find(t=>t.id===theme)||THEMES[0]).bg, width:node.offsetWidth, height:node.offsetHeight};
+    const opt = {pixelRatio:2, style:{margin:'0'}, backgroundColor:(THEMES.find(t=>t.id===theme)||THEMES[0]).bg, width:node.offsetWidth, height:node.offsetHeight};
     if(/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent)) await htmlToImage.toPng(node, opt);
     const url = await htmlToImage.toPng(node, opt);
     const a = document.createElement('a'); a.download = `간식실종사건_${C.pc}.png`.replace(/[\\/:*?"<>|]/g,''); a.href = url; document.body.appendChild(a); a.click(); a.remove();
